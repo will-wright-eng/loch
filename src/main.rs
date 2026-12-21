@@ -128,7 +128,7 @@ fn run(args: Args) -> Result<()> {
     if commits.is_empty() {
         bail!("no commits reachable from '{}'", args.r#ref);
     }
-    if repo.is_shallow() {
+    if repo.is_shallow()? {
         eprintln!("warning: shallow clone — history is truncated at the shallow boundary");
     }
 
